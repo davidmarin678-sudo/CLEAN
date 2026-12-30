@@ -1,0 +1,69 @@
+✖ QA-DB-003: consumo atómico 3 → 2 y rechazo controlado con saldo 0 (71.554721ms)
+✖ QA-DB-004: 20 consumos simultáneos con 1 crédito → exactamente 1 éxito (15.493001ms)
+✔ QA-DB-005: si falla el registro posterior, el descuento se revierte (rollback) (7.597323ms)
+✖ propiedad: tras cualquier secuencia de consumos el saldo nunca es negativo (5.406204ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.757422
+
+✖ failing tests:
+
+test at tests/credit-flow.test.js:43:1
+✖ QA-DB-003: consumo atómico 3 → 2 y rechazo controlado con saldo 0 (71.554721ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(err instanceof CreditInsufficientError)
+  
+      at Object.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/credit-flow.test.js:56:14)
+      at expectedException (node:assert:578:17)
+      at expectsError (node:assert:703:21)
+      at strict.rejects (node:assert:769:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/credit-flow.test.js:53:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/credit-flow.test.js:64:1
+✖ QA-DB-004: 20 consumos simultáneos con 1 crédito → exactamente 1 éxito (15.493001ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(failure.reason instanceof CreditInsufficientError)
+  
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/credit-flow.test.js:77:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/credit-flow.test.js:110:1
+✖ propiedad: tras cualquier secuencia de consumos el saldo nunca es negativo (5.406204ms)
+  AssertionError [ERR_ASSERTION]: error inesperado: el nuevo registro para la relación «licencia» viola la restricción «check» «licencia_creditos_check»
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/credit-flow.test.js:119:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

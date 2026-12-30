@@ -1,0 +1,92 @@
+name: clean-backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Pruebas de la capa de datos (PostgreSQL real)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: clean
+          POSTGRES_PASSWORD: clean
+          POSTGRES_DB: clean_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clean"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: clean_test
+      PGUSER: clean
+      PGPASSWORD: clean
+      PGSSLMODE: disable
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm ANTES de setup-node: `cache: pnpm` exige el binario ya instalado.
+      # Sin `version`: pnpm/action-setup lee el campo `packageManager`.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: clean-backend/pnpm-lock.yaml
+      - name: Instalar dependencias
+        working-directory: clean-backend
+        run: pnpm install --frozen-lockfile
+      - name: Migraciones (baseline idempotente)
+        working-directory: clean-backend
+        run: pnpm run db:migrate
+      - name: Suite de pruebas (QA + E2E + seguridad + contratos)
+        working-directory: clean-backend
+        run: pnpm test
+      - name: Cobertura (gate ≥80 % líneas)
+        working-directory: clean-backend
+        run: |
+          node --test --test-concurrency=1 --experimental-test-coverage tests/*.test.js \
+            | tee coverage.log
+          pct=$(grep -E "all files" coverage.log | awk -F'|' '{gsub(/ /,"",$2); print $2}')
+          echo "cobertura = ${pct}%"
+          awk -v p="${pct}" 'BEGIN { exit (p+0 >= 80 ? 0 : 1) }'
+      - name: Auditoría de dependencias (gate: 0 high/critical)
+        working-directory: clean-backend
+        run: pnpm audit --audit-level=high
+      - name: Secretos (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Gate de seguridad dinámico (ZAP): ejecución programada, no en cada PR,
+  # para no alargar el ciclo. DB-31.
+  zap-baseline:
+    name: ZAP baseline (seguridad dinámica)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - name: Levantar API con PostgreSQL
+        working-directory: clean-backend
+        run: |
+          docker run -d --name pg -e POSTGRES_USER=clean -e POSTGRES_PASSWORD=clean \
+            -e POSTGRES_DB=clean -p 5432:5432 postgres:18
+          pnpm install --frozen-lockfile
+          pnpm run db:migrate
+          pnpm start &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4000/health && break; sleep 1; done
+      - name: ZAP baseline
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: http://host.docker.internal:4000
+          rules_file_name: .zap/rules.tsv
+          cmd_options: '-c 1'

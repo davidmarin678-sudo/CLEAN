@@ -1,0 +1,334 @@
+✖ E2E-DB-001: API Key válida autentica y la licencia activa devuelve saldo (4.716346ms)
+✖ E2E-DB-002: formato inválido (31/65 chars o caracteres prohibidos) se rechaza sin consultar BD (0.437114ms)
+✖ SEC-DB-001: payloads de inyección SQL como API Key no alteran la BD (0.058182ms)
+✖ E2E-DB: clave con formato válido pero desconocida → LicenseNotFoundError (0.024285ms)
+✖ E2E-DB: licencia suspendida o expirada → LicenseInactiveError (0.030636ms)
+✖ /home/paul/CLEAN/clean-backend/tests/auth.test.js (0.081504ms)
+✔ health: el pool de PostgreSQL responde (37.715754ms)
+✖ E2E-DB-001: /auth con API Key válida devuelve sesión sin exponer la clave (0.854819ms)
+[api] error interno: no existe la relación «licencia»
+✖ E2E-DB-002: formato inválido o inyección → 401 sin filtrar SQL (17.480131ms)
+✖ E2E-DB-003/004: /credits/consume descuenta y rechaza con saldo 0 (0.591988ms)
+✖ E2E-DB-006/007: sync offline cobra una vez y el reintento es idempotente (3.132999ms)
+✖ E2E-DB-008: sync offline sin saldo → 402 y nada persistido (1.928513ms)
+✖ E2E-DB-009: payload o hash alterado → 400 y nada persistido (18.732362ms)
+✔ E2E-DB-010: otra licencia no puede conciliar una sanitización ajena (aislamiento) (9.783294ms)
+✔ E2E-DB: consumos concurrentes por HTTP con 1 crédito → exactamente 1 éxito (19.31722ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 3
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 258.152356
+
+✖ failing tests:
+
+test at tests/auth.test.js:40:1
+✖ E2E-DB-001: API Key válida autentica y la licencia activa devuelve saldo (4.716346ms)
+  error: no existe el esquema «public»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async resetSchema (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:49:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:29:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7) {
+    length: 97,
+    severity: 'ERROR',
+    code: '3F000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '3545',
+    routine: 'get_namespace_oid'
+  }
+
+test at tests/auth.test.js:60:1
+✖ E2E-DB-002: formato inválido (31/65 chars o caracteres prohibidos) se rechaza sin consultar BD (0.437114ms)
+  error: no existe el esquema «public»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async resetSchema (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:49:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:29:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7) {
+    length: 97,
+    severity: 'ERROR',
+    code: '3F000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '3545',
+    routine: 'get_namespace_oid'
+  }
+
+test at tests/auth.test.js:86:1
+✖ SEC-DB-001: payloads de inyección SQL como API Key no alteran la BD (0.058182ms)
+  error: no existe el esquema «public»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async resetSchema (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:49:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:29:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7) {
+    length: 97,
+    severity: 'ERROR',
+    code: '3F000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '3545',
+    routine: 'get_namespace_oid'
+  }
+
+test at tests/auth.test.js:112:1
+✖ E2E-DB: clave con formato válido pero desconocida → LicenseNotFoundError (0.024285ms)
+  error: no existe el esquema «public»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async resetSchema (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:49:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:29:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7) {
+    length: 97,
+    severity: 'ERROR',
+    code: '3F000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '3545',
+    routine: 'get_namespace_oid'
+  }
+
+test at tests/auth.test.js:126:1
+✖ E2E-DB: licencia suspendida o expirada → LicenseInactiveError (0.030636ms)
+  error: no existe el esquema «public»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async resetSchema (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:49:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:29:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7) {
+    length: 97,
+    severity: 'ERROR',
+    code: '3F000',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '3545',
+    routine: 'get_namespace_oid'
+  }
+
+test at tests/auth.test.js:35:1
+✖ /home/paul/CLEAN/clean-backend/tests/auth.test.js (0.081504ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'close')
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/auth.test.js:36:19)
+      at TestHook.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at TestHook.run (node:internal/test_runner/test:1432:25)
+      at TestHook.run (node:internal/test_runner/test:1787:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1319:20)
+      at after (node:internal/test_runner/test:1372:20)
+      at Test.run (node:internal/test_runner/test:1458:13)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/e2e.test.js:64:1
+✖ E2E-DB-001: /auth con API Key válida devuelve sesión sin exponer la clave (0.854819ms)
+  error: no existe la relación «certificado»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async truncate (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:56:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:37:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async Test.run (node:internal/test_runner/test:1392:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    length: 110,
+    severity: 'ERROR',
+    code: '42P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '636',
+    routine: 'RangeVarGetRelidExtended'
+  }
+
+test at tests/e2e.test.js:77:1
+✖ E2E-DB-002: formato inválido o inyección → 401 sin filtrar SQL (17.480131ms)
+  Error: expected 401 "Unauthorized", got 500 "Internal Server Error"
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:85:67)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ----
+      at Test._assertStatus (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:535:14)
+      at /home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:591:13
+      at Test._assertFunction (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:568:13)
+      at Test.assert (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:432:23)
+      at localAssert (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:382:38)
+      at Server.<anonymous> (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:126:7)
+      at Server.wrapper (node:events:639:12)
+      at Server.emit (node:events:514:28)
+      at emitCloseNT (node:net:2949:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+test at tests/e2e.test.js:98:1
+✖ E2E-DB-003/004: /credits/consume descuenta y rechaza con saldo 0 (0.591988ms)
+  error: no existe la relación «certificado»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async truncate (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:56:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:37:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async Test.run (node:internal/test_runner/test:1392:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    length: 110,
+    severity: 'ERROR',
+    code: '42P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '636',
+    routine: 'RangeVarGetRelidExtended'
+  }
+
+test at tests/e2e.test.js:121:1
+✖ E2E-DB-006/007: sync offline cobra una vez y el reintento es idempotente (3.132999ms)
+  error: no existe la relación «certificado»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async truncate (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:56:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:37:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async Test.run (node:internal/test_runner/test:1392:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    length: 110,
+    severity: 'ERROR',
+    code: '42P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '636',
+    routine: 'RangeVarGetRelidExtended'
+  }
+
+test at tests/e2e.test.js:148:1
+✖ E2E-DB-008: sync offline sin saldo → 402 y nada persistido (1.928513ms)
+  error: no existe la relación «certificado»
+      at /home/paul/CLEAN/clean-backend/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async truncate (file:///home/paul/CLEAN/clean-backend/tests/helpers/db.js:56:3)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:37:3)
+      at async TestHook.run (node:internal/test_runner/test:1439:7)
+      at async Test.runHook (node:internal/test_runner/test:1319:9)
+      at async Test.run (node:internal/test_runner/test:1392:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    length: 110,
+    severity: 'ERROR',
+    code: '42P01',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'namespace.c',
+    line: '636',
+    routine: 'RangeVarGetRelidExtended'
+  }
+
+test at tests/e2e.test.js:168:1
+✖ E2E-DB-009: payload o hash alterado → 400 y nada persistido (18.732362ms)
+  Error: expected 400 "Bad Request", got 201 "Created"
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/e2e.test.js:177:6)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ----
+      at Test._assertStatus (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:535:14)
+      at /home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:591:13
+      at Test._assertFunction (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:568:13)
+      at Test.assert (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:432:23)
+      at localAssert (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:382:38)
+      at Server.<anonymous> (/home/paul/CLEAN/clean-backend/node_modules/supertest/lib/test.js:126:7)
+      at Server.wrapper (node:events:639:12)
+      at Server.emit (node:events:514:28)
+      at emitCloseNT (node:net:2949:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)

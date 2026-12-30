@@ -1,0 +1,84 @@
+✔ E2E-DB-001: API Key válida autentica y la licencia activa devuelve saldo (26.89802ms)
+✔ E2E-DB-002: formato inválido (31/65 chars o caracteres prohibidos) se rechaza sin consultar BD (6.110378ms)
+✔ SEC-DB-001: payloads de inyección SQL como API Key no alteran la BD (4.442357ms)
+✔ E2E-DB: clave con formato válido pero desconocida → LicenseNotFoundError (3.459708ms)
+✔ E2E-DB: licencia suspendida o expirada → LicenseInactiveError (3.876244ms)
+✔ QA-DB-006: sync offline consume 1 crédito y persiste certificado + hardware (31.4317ms)
+✔ QA-DB-007: reintento del mismo sync es idempotente (sin doble descuento) (6.92294ms)
+✔ QA-DB-008: sanitización ya cobrada online no vuelve a descontar (5.160246ms)
+✔ QA-DB-009: mismo UUID con contenido distinto → conflicto, original intacto (5.623482ms)
+✔ QA-DB-009b: mismo UUID, mismo hash, pero payload reconstruido distinto → conflicto (5.304639ms)
+✔ QA-DB-012: sync offline sin saldo → error y sin escrituras parciales (5.315649ms)
+✔ QA-DB: sanitización perteneciente a otra licencia → conflicto (6.845041ms)
+✔ QA-DB: hash inválido o alterado se rechaza antes de tocar la BD (3.849329ms)
+✔ contrato CreditPort [postgres]: consume descuenta exactamente 1 (23.270703ms)
+✔ contrato CreditPort [postgres]: sin saldo devuelve null (no lanza) (4.052798ms)
+✔ contrato CreditPort [postgres]: licencia inexistente devuelve null (4.653786ms)
+✔ contrato CreditPort [postgres]: getBalance devuelve el saldo actual (4.667783ms)
+✔ contrato AuthPort [postgres]: findByApiKeyHash encuentra por hash (4.672916ms)
+✔ contrato AuthPort [postgres]: hash desconocido → null (4.595056ms)
+✔ contrato AuthPort [postgres]: nunca devuelve la clave en claro (4.934686ms)
+✔ contrato CertificatePort [postgres]: insertIdempotent crea una vez (5.39306ms)
+✔ contrato CertificatePort [postgres]: findByUuid → null si no existe (4.062992ms)
+✔ contrato CertificatePort [postgres]: FK inválida → error de la BD (no inserta) (7.391979ms)
+✔ QA-DB-003: consumo atómico 3 → 2 y rechazo controlado con saldo 0 (28.012323ms)
+✔ QA-DB-004: 20 consumos simultáneos con 1 crédito → exactamente 1 éxito (8.116974ms)
+✔ QA-DB-005: si falla el registro posterior, el descuento se revierte (rollback) (8.242426ms)
+✔ propiedad: tras cualquier secuencia de consumos el saldo nunca es negativo (11.418865ms)
+✔ QA-DB-001: sql/schema.sql se aplica dos veces sin error ni duplicados (31.435561ms)
+✔ QA-DB-010: seed idempotente (empresa/licencia de prueba) (23.158542ms)
+✔ QA-DB-002: restricciones de dominio rechazan datos inválidos (32.853461ms)
+✔ QA-DB-011: índices críticos existen (búsqueda por hash, uuid, pendientes) (7.962568ms)
+✔ health: el pool de PostgreSQL responde (41.500198ms)
+✔ E2E-DB-001: /auth con API Key válida devuelve sesión sin exponer la clave (9.576455ms)
+✔ E2E-DB-002: formato inválido o inyección → 401 sin filtrar SQL (11.663366ms)
+✔ E2E-DB-003/004: /credits/consume descuenta y rechaza con saldo 0 (17.990817ms)
+✔ E2E-DB-006/007: sync offline cobra una vez y el reintento es idempotente (9.737006ms)
+✔ E2E-DB-008: sync offline sin saldo → 402 y nada persistido (8.268886ms)
+✔ E2E-DB-009: payload o hash alterado → 400 y nada persistido (8.452125ms)
+✔ E2E-DB-010: otra licencia no puede conciliar una sanitización ajena (aislamiento) (8.406856ms)
+✔ E2E-DB: consumos concurrentes por HTTP con 1 crédito → exactamente 1 éxito (12.671891ms)
+✔ SEC-DB-004: PGSSLMODE se traduce correctamente a la opción ssl de pg (20.856969ms)
+✔ SEC-DB-007: canonicalización y verificación SHA-256 del certificado (3.170897ms)
+✔ SEC-DB-003: el seed solo contiene hashes, nunca claves en claro (14.085751ms)
+✔ SEC-DB-005: el rol de aplicación no puede ejecutar DDL (privilegios mínimos) (15.420145ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1021.624809
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------------
+ℹ file                         | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------------
+ℹ src                          |        |          |         | 
+ℹ  config                      |        |          |         | 
+ℹ   env.js                     |  96.97 |    83.33 |  100.00 | 44-45
+ℹ  container.js                |  83.08 |   100.00 |   50.00 | 49-59
+ℹ  crypto                      |        |          |         | 
+ℹ   apiKey.js                  | 100.00 |    87.50 |  100.00 | 
+ℹ   certificateHash.js         | 100.00 |   100.00 |  100.00 | 
+ℹ  db.js                       |  92.31 |    66.67 |   71.43 | 31-32 75-76 85 90-91
+ℹ  errors.js                   | 100.00 |    81.82 |  100.00 | 
+ℹ  repositories                |        |          |         | 
+ℹ   postgres                   |        |          |         | 
+ℹ    authRepository.js         | 100.00 |   100.00 |  100.00 | 
+ℹ    certificateRepository.js  |  89.36 |    80.00 |  100.00 | 40-42 44-45
+ℹ    creditRepository.js       |  74.51 |   100.00 |   66.67 | 39-51
+ℹ    hardwareRepository.js     | 100.00 |    25.00 |  100.00 | 
+ℹ    sanitizationRepository.js |  79.71 |    62.50 |   75.00 | 56-69
+ℹ  server.js                   |  95.51 |    72.00 |   85.71 | 25-26 68 83
+ℹ  services                    |        |          |         | 
+ℹ   authService.js             | 100.00 |   100.00 |  100.00 | 
+ℹ   certificateSyncService.js  | 100.00 |    92.31 |  100.00 | 
+ℹ   creditService.js           |  90.91 |    77.78 |  100.00 | 32-33 40-41
+ℹ tests                        |        |          |         | 
+ℹ  helpers                     |        |          |         | 
+ℹ   db.js                      | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------------------------------
+ℹ all files                    |  94.30 |    83.00 |   89.86 | 
+ℹ ----------------------------------------------------------------------------------
+ℹ end of coverage report

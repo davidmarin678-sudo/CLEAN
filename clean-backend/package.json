@@ -1,0 +1,32 @@
+{
+  "name": "clean-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "description": "CLEAN v2.0 — Backend de nube: API REST + capa de base de datos PostgreSQL (módulo 1)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "start": "node src/index.js",
+    "test:qa": "node --test --test-concurrency=1 tests/db-integrity.test.js tests/credit-flow.test.js tests/certificate-sync.test.js",
+    "test:security": "node --test --test-concurrency=1 tests/security.test.js tests/auth.test.js",
+    "db:schema": "node scripts/apply-schema.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:reset": "node scripts/reset-db.js",
+    "db:roles": "node scripts/apply-roles.js",
+    "db:backup-smoke": "bash scripts/backup-smoke.sh"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

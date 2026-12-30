@@ -1,0 +1,56 @@
+
+> clean-backend@2.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+✔ E2E-DB-001: API Key válida autentica y la licencia activa devuelve saldo (26.100921ms)
+✔ E2E-DB-002: formato inválido (31/65 chars o caracteres prohibidos) se rechaza sin consultar BD (7.132175ms)
+✔ SEC-DB-001: payloads de inyección SQL como API Key no alteran la BD (5.175956ms)
+✔ E2E-DB: clave con formato válido pero desconocida → LicenseNotFoundError (3.491575ms)
+✔ E2E-DB: licencia suspendida o expirada → LicenseInactiveError (3.947885ms)
+✔ QA-DB-006: sync offline consume 1 crédito y persiste certificado + hardware (31.992708ms)
+✔ QA-DB-007: reintento del mismo sync es idempotente (sin doble descuento) (6.143401ms)
+✔ QA-DB-008: sanitización ya cobrada online no vuelve a descontar (4.813569ms)
+✔ QA-DB-009: mismo UUID con contenido distinto → conflicto, original intacto (6.639631ms)
+✔ QA-DB-009b: mismo UUID, mismo hash, pero payload reconstruido distinto → conflicto (5.255377ms)
+✔ QA-DB-012: sync offline sin saldo → error y sin escrituras parciales (4.700184ms)
+✔ QA-DB: sanitización perteneciente a otra licencia → conflicto (6.020393ms)
+✔ QA-DB: hash inválido o alterado se rechaza antes de tocar la BD (4.477981ms)
+✔ contrato CreditPort [postgres]: consume descuenta exactamente 1 (22.478165ms)
+✔ contrato CreditPort [postgres]: sin saldo devuelve null (no lanza) (4.796656ms)
+✔ contrato CreditPort [postgres]: licencia inexistente devuelve null (5.468086ms)
+✔ contrato CreditPort [postgres]: getBalance devuelve el saldo actual (4.112654ms)
+✔ contrato AuthPort [postgres]: findByApiKeyHash encuentra por hash (3.972243ms)
+✔ contrato AuthPort [postgres]: hash desconocido → null (3.680944ms)
+✔ contrato AuthPort [postgres]: nunca devuelve la clave en claro (3.963824ms)
+✔ contrato CertificatePort [postgres]: insertIdempotent crea una vez (4.406887ms)
+✔ contrato CertificatePort [postgres]: findByUuid → null si no existe (3.789205ms)
+✔ contrato CertificatePort [postgres]: FK inválida → error de la BD (no inserta) (7.408852ms)
+✔ QA-DB-003: consumo atómico 3 → 2 y rechazo controlado con saldo 0 (27.896327ms)
+✔ QA-DB-004: 20 consumos simultáneos con 1 crédito → exactamente 1 éxito (8.251319ms)
+✔ QA-DB-005: si falla el registro posterior, el descuento se revierte (rollback) (5.328134ms)
+✔ propiedad: tras cualquier secuencia de consumos el saldo nunca es negativo (8.439698ms)
+✔ QA-DB-001: sql/schema.sql se aplica dos veces sin error ni duplicados (30.676766ms)
+✔ QA-DB-010: seed idempotente (empresa/licencia de prueba) (22.818559ms)
+✔ QA-DB-002: restricciones de dominio rechazan datos inválidos (31.054664ms)
+✔ QA-DB-011: índices críticos existen (búsqueda por hash, uuid, pendientes) (6.363879ms)
+✔ health: el pool de PostgreSQL responde (35.387968ms)
+✔ E2E-DB-001: /auth con API Key válida devuelve sesión sin exponer la clave (10.398135ms)
+✔ E2E-DB-002: formato inválido o inyección → 401 sin filtrar SQL (13.684447ms)
+✔ E2E-DB-003/004: /credits/consume descuenta y rechaza con saldo 0 (17.780093ms)
+✔ E2E-DB-006/007: sync offline cobra una vez y el reintento es idempotente (11.154399ms)
+✔ E2E-DB-008: sync offline sin saldo → 402 y nada persistido (6.895447ms)
+✔ E2E-DB-009: payload o hash alterado → 400 y nada persistido (7.63159ms)
+✔ E2E-DB-010: otra licencia no puede conciliar una sanitización ajena (aislamiento) (7.529907ms)
+✔ E2E-DB: consumos concurrentes por HTTP con 1 crédito → exactamente 1 éxito (11.382264ms)
+✔ SEC-DB-004: PGSSLMODE se traduce correctamente a la opción ssl de pg (21.073082ms)
+✔ SEC-DB-007: canonicalización y verificación SHA-256 del certificado (3.055632ms)
+✔ SEC-DB-003: el seed solo contiene hashes, nunca claves en claro (14.121269ms)
+✔ SEC-DB-005: el rol de aplicación no puede ejecutar DDL (privilegios mínimos) (21.680875ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 912.200529

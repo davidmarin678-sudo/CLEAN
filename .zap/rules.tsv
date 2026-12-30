@@ -1,0 +1,7 @@
+# Reglas ZAP baseline (DB-31). Las alertas "NEW" en CI rompen el gate.
+# Formato: pluginId<TAB>ruleId<TAB>action
+10021	10021	I
+10038	10038	I
+10096	10096	I
+10105	10105	I
+10202	10202	I

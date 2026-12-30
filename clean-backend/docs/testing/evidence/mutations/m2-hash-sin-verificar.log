@@ -1,0 +1,73 @@
+✔ QA-DB-006: sync offline consume 1 crédito y persiste certificado + hardware (29.917879ms)
+✔ QA-DB-007: reintento del mismo sync es idempotente (sin doble descuento) (5.887074ms)
+✔ QA-DB-008: sanitización ya cobrada online no vuelve a descontar (5.602071ms)
+✖ QA-DB-009: mismo UUID con contenido distinto → conflicto, original intacto (8.86584ms)
+✔ QA-DB-009b: mismo UUID, mismo hash, pero payload reconstruido distinto → conflicto (7.29187ms)
+✔ QA-DB-012: sync offline sin saldo → error y sin escrituras parciales (5.335563ms)
+✔ QA-DB: sanitización perteneciente a otra licencia → conflicto (5.397125ms)
+✖ QA-DB: hash inválido o alterado se rechaza antes de tocar la BD (5.786711ms)
+✔ SEC-DB-004: PGSSLMODE se traduce correctamente a la opción ssl de pg (19.479058ms)
+✖ SEC-DB-007: canonicalización y verificación SHA-256 del certificado (4.309441ms)
+✔ SEC-DB-003: el seed solo contiene hashes, nunca claves en claro (15.13858ms)
+✔ SEC-DB-005: el rol de aplicación no puede ejecutar DDL (privilegios mínimos) (21.454031ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.645868
+
+✖ failing tests:
+
+test at tests/certificate-sync.test.js:127:1
+✖ QA-DB-009: mismo UUID con contenido distinto → conflicto, original intacto (8.86584ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(err instanceof CertificateHashError)
+  
+      at Object.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/certificate-sync.test.js:141:14)
+      at expectedException (node:assert:578:17)
+      at expectsError (node:assert:703:21)
+      at strict.rejects (node:assert:769:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/certificate-sync.test.js:138:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/certificate-sync.test.js:220:1
+✖ QA-DB: hash inválido o alterado se rechaza antes de tocar la BD (5.786711ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/certificate-sync.test.js:235:3)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/security.test.js:53:1
+✖ SEC-DB-007: canonicalización y verificación SHA-256 del certificado (4.309441ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CertificateHashError).
+      at TestContext.<anonymous> (file:///home/paul/CLEAN/clean-backend/tests/security.test.js:65:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
